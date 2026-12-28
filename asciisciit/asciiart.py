@@ -242,10 +242,11 @@ class AsciiMovie(object):
                 self.draw_times.append(draw_time)
 
             print("Total frames displayed:", frame)
-            print("Avg draw time:", np.mean(self.draw_times))
-            print("Avg frame interval:", np.mean(self.frame_intervals))
-            print("Max frame interval:", np.max(self.frame_intervals))
-            print("Min frame interval:", np.min(self.frame_intervals))
+            if self.frame_intervals and self.draw_times:
+                print("Avg draw time:", np.mean(self.draw_times))
+                print("Avg frame interval:", np.mean(self.frame_intervals))
+                print("Max frame interval:", np.max(self.frame_intervals))
+                print("Min frame interval:", np.min(self.frame_intervals))
 
             video.release()
 
@@ -411,10 +412,11 @@ class AsciiCamera(object):
             self.draw_times.append(draw_time)
 
         print("Total frames displayed:", frame)
-        print("Avg draw time:", np.mean(self.draw_times))
-        print("Avg frame interval:", np.mean(self.frame_intervals))
-        print("Max frame interval:", np.max(self.frame_intervals))
-        print("Min frame interval:", np.min(self.frame_intervals))
+        if self.frame_intervals and self.draw_times:
+            print("Avg draw time:", np.mean(self.draw_times))
+            print("Avg frame interval:", np.mean(self.frame_intervals))
+            print("Max frame interval:", np.max(self.frame_intervals))
+            print("Min frame interval:", np.min(self.frame_intervals))
 
         self.release()
 
